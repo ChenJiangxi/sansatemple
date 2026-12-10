@@ -296,7 +296,7 @@ src/ui.ts           顶栏、底栏、面板；src/i18n.ts 四种语言文案
 | `public/fonts/seal.woff2` | [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)（霞鹜文楷） | SIL OFL | 只取印文和签号用到的字 |
 | `public/fonts/sutra.woff2` | [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC) v1.530（霞鹜文楷） | SIL OFL | 只取《心经》用到的 117 个字，抄经时才加载 |
 | `public/models/head/` | Lee Perry-Smith「Infinite, 3D Head Scan」（triplegangers.com，经 three.js 示例分发） | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 运行时切掉肩颈、贴图上淡化胡茬，作所有僧人的头 |
-| `public/tex/tree/` | ez-tree 自带：橡树树皮（Poly Haven）、松树树皮（TextureCan）、树叶 | CC0 / MIT | 只留用到的几张，缩到 512 像素 |
+| `public/tex/tree/` | ez-tree 自带：橡树树皮（Poly Haven）、松树树皮（TextureCan）、树叶 | CC0 / MIT（ez-tree 的许可原文：`public/tex/tree/LICENSE-ez-tree.txt`） | 只留用到的几张，缩到 512 像素 |
 | `public/tex/linen_*.jpg` | Poly Haven「Rough Linen」 | CC0 | 只用法线和粗糙度，缩到 512 像素，作僧袍布纹 |
 | `public/models/props/brasero.glb` | [Japanese Ceramic Brasero](https://sketchfab.com/3d-models/cba525be001d4874a3b366829d084657) by GiyoP | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 围炉的青花火钵；tools/prep-prop.mjs 缩贴图、压缩 |
 | `public/models/props/grill.glb` | [Iron Grill](https://sketchfab.com/3d-models/2b6f1f4aac514fecbecf510fc71d28fd) by Mike Rowley (scrumpy26) | CC BY 4.0 | 平放在火钵上当烤盘 |
@@ -311,7 +311,7 @@ src/ui.ts           顶栏、底栏、面板；src/i18n.ts 四种语言文案
 | `public/fonts/poem.woff2` | [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng)（马善政楷书） | SIL OFL | 只取二十四支签诗用到的字，求签时才加载 |
 | `public/tex/sky.jpg` | Poly Haven HDRI：autumn_forest_04（色调映射后的 JPG） | CC0 | 缩到 2048×1024 |
 
-署名也写在游戏「设置」面板底部。换模型时用 `node tools/prep-statue.mjs 输入.glb 输出.glb 目标三角形数` 处理。
+署名也写在游戏「设置」面板底部。字体的 OFL 许可原文和版权声明放在 `public/fonts/`（`OFL-*.txt`，对应关系见 `public/fonts/README.md`），会随网站一起发布。换模型时用 `node tools/prep-statue.mjs 输入.glb 输出.glb 目标三角形数` 处理。
 
 ## 部署（jessylab 服务器）
 

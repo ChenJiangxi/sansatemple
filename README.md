@@ -102,4 +102,4 @@ npm start              # http://127.0.0.1:4318
 
 玩法参考韩国的 [sansatemple.com](https://sansatemple.com/)，改成了汉传佛寺的形制和僧装。代码、建筑、声音全部重新写过，没有使用原站的任何素材。
 
-模型、贴图和字体的作者与许可见 [素材来源](docs/DEVELOPMENT.md#素材来源)，游戏「设置」面板底部也有。
+模型、贴图和字体的作者与许可见 [素材来源](docs/DEVELOPMENT.md#素材来源)，游戏「设置」面板底部也有。字体的许可原文在 [`public/fonts/`](public/fonts/)，ez-tree 的许可原文在 [`public/tex/tree/`](public/tex/tree/)。
