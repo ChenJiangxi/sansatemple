@@ -7,13 +7,19 @@
 **开在浏览器里的一座山中古寺。**<br>
 和素不相识的人一起礼佛、撞钟、抄经，去半山咖啡喝一杯，入夜挂一盏心愿灯。
 
-[**▶ 现在进山**](https://santemple.jessylab.cc) &nbsp;·&nbsp; [本地运行](#本地运行)
+[**▶ 现在进山**](https://santemple.jessylab.cc) &nbsp;·&nbsp; [看宣传片](#宣传片) &nbsp;·&nbsp; [本地运行](#本地运行)
 
 不用下载，不用注册，电脑和手机打开网页就能进 · 中文 / 한국어 / 日本語 / English
 
 <sub>A quiet Buddhist mountain temple in your browser. Bow in the hall, ring the bell, type the Heart Sutra, share a coffee with strangers, and hang a wish lantern at night.</sub>
 
 </div>
+
+## 宣传片
+
+https://github.com/user-attachments/assets/828f4cea-de3a-40f0-a326-a60f1c940177
+
+跟着一个小和尚从清晨走到入夜。画面是用游戏本身的场景逐帧录的，配乐也是代码合成的。
 
 ## 一座什么样的寺
 
