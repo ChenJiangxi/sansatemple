@@ -825,7 +825,10 @@ async function main() {
   }
   // 时间段内沿一串关键位置走（位置、看点各一条曲线）
   const keyCurves = (keys: [V3, V3][]) => [new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k[0]))), new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k[1])))];
+  // &nocap：不画底部字幕，给 README 截干净的画面
+  const NOCAP = new URL(location.href).searchParams.has('nocap');
   function walkCaption(t: number, caps: [number, number, string, string][] = W_.caps) {
+    if (NOCAP) return;
     for (const [t0, t1, title, sub] of caps) {
       const a = ease(clamp01((t - t0) / 0.6)) * clamp01((t1 - t) / 0.6);
       if (a <= 0) continue;
@@ -1806,7 +1809,7 @@ async function main() {
           ctx.restore();
         }
         // 三样新东西，一拍一个
-        ['山寺咖啡', '祈福灯廊', '键盘抄经'].forEach((s, i) => {
+        ['半山咖啡', '祈福灯廊', '键盘抄经'].forEach((s, i) => {
           const b = clamp01((t - 2.4 - i * 0.6) / 0.3);
           if (b <= 0) return;
           ctx.globalAlpha = b;
@@ -1882,7 +1885,7 @@ async function main() {
       draw(t, frame) {
         draw3d(frame);
         const a = clamp01((t - EVENTS.nCupReady) / 0.25) * clamp01((curDur - 0.4 - t) / 0.4);
-        if (a > 0) pill(`般若拿铁 · 做好了`, W / 2, H * 0.3, a, '#f3d38a');
+        if (a > 0) pill(`山雾拿铁 · 做好了`, W / 2, H * 0.3, a, '#f3d38a');
         featureCaption(curShot!, t);
       },
     },
@@ -2415,7 +2418,7 @@ async function main() {
         fl(W_.bellHit + 0.2, '功德 +3');
         // 咖啡做好
         const ca = clamp01((t - W_.cupReady) / 0.25) * clamp01((W_.toSeat[0] + 0.3 - t) / 0.4);
-        if (ca > 0) pill('般若拿铁 · 做好了', W / 2, H * 0.3, ca, '#f3d38a');
+        if (ca > 0) pill('山雾拿铁 · 做好了', W / 2, H * 0.3, ca, '#f3d38a');
         // 柿柿如意
         const pa = clamp01((t - W_.persimmonWord) / 0.3) * clamp01((W_.alleyWalk[0] + 0.6 - t) / 0.5);
         if (pa > 0) {
@@ -2968,6 +2971,8 @@ async function main() {
   // —— 逐帧录制 ——
   const want = new URL(location.href).searchParams.get('shots')?.split(',') ?? SHOTS.map((s: Shot) => s.id);
   const every = Number(new URL(location.href).searchParams.get('every')) || 1;
+  const rangeFrom = Number(new URL(location.href).searchParams.get('from')) || 0;
+  const rangeTo = Number(new URL(location.href).searchParams.get('to')) || Infinity;
   for (const shot of SHOTS as Shot[]) {
     if (!want.includes(shot.id)) continue;
     const S = shots[shot.id];
@@ -3001,6 +3006,8 @@ async function main() {
       tickWorld(1 / FPS);
       // 试看：&every=N 只出每第 N 帧（世界照常逐帧推进）
       if (every > 1 && i % every) continue;
+      // &from=秒&to=秒：只出这一段的帧（README 动图用）
+      if (i < rangeFrom * FPS || i > rangeTo * FPS) continue;
       if (S.draw) S.draw(t, i);
       else {
         camera.aspect = W / H;

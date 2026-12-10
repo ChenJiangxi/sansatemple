@@ -19,7 +19,9 @@ import { VOICE_TIMING } from './explainer-voice.mjs';
 export const CUT =
   (typeof location !== 'undefined' ? new URLSearchParams(location.search).get('cut') : globalThis.process?.env?.CUT) || 'vertical';
 const SIZES = { vertical: [1080, 1920], short34: [1080, 1440], explainer: [1920, 1080], features: [1080, 1920], news: [1080, 1920], walk: [1080, 1920], coffee: [1080, 1920] };
-export const [W, H] = SIZES[CUT] ?? SIZES.vertical;
+// ?wide（Node 里 WIDE=1）：任何版本都改录 16:9 横屏 1920×1080，给 GitHub README 用
+const WIDE = typeof location !== 'undefined' ? new URLSearchParams(location.search).has('wide') : !!globalThis.process?.env?.WIDE;
+export const [W, H] = WIDE ? [1920, 1080] : SIZES[CUT] ?? SIZES.vertical;
 export const FPS = 30;
 export const XF = 0.5;
 const NEWS = CUT === 'news';
@@ -106,9 +108,9 @@ const NEWS_TEXT = {
   rosary: ['拨念珠', '一颗一颗拨，满一百零八颗记一圈'],
   bell: ['撞钟', '按住蓄力，在金色区间松手，钟声最洪亮'],
   moktak: ['敲木鱼', '跟着拍子敲，敲准是「妙」，连击功德更多'],
-  nCafe: ['山寺咖啡', '东院新开一间茶寮，咖啡师父现做'],
+  nCafe: ['半山咖啡', '东院新开一间咖啡馆，咖啡师现做'],
   nTerrace: ['露台 · 油纸伞', '撑伞的小桌，晒着太阳坐一会儿'],
-  nBar: ['五款特调', '般若拿铁 · 上岸冷萃 · 桂花拿铁'],
+  nBar: ['五款特调', '山雾拿铁 · 上岸冷萃 · 桂花拿铁'],
   nMenu: ['点一杯', '一杯分三口喝，喝完放进大纸杯'],
   nTreat: ['请人喝一杯', '端着满杯点别人，双手递过去'],
   nAlley: ['祈福灯廊', '一百多盏灯，每盏下面一张心愿'],
@@ -238,8 +240,8 @@ export const WALK = (() => {
       [bowStart + 0.4, bowStart + 11.0, '大殿礼佛', '在蒲团上跪下，五体投地'],
       [78.6, 86.6, '藏经阁', '修到「比丘」，殿后的经阁就开了'],
       [90.2, 100.2, '抄经', '电脑上用输入法打字，打对一个落一个墨字'],
-      [104.0, 110.8, '山寺咖啡', '修行间隙，到东院茶寮喝一杯'],
-      [111.8, 117.2, '咖啡师父现做', '般若拿铁 · 上岸冷萃 · 桂花拿铁'],
+      [104.0, 110.8, '半山咖啡', '修行间隙，到东院歇脚喝一杯'],
+      [111.8, 117.2, '咖啡师现做', '山雾拿铁 · 上岸冷萃 · 桂花拿铁'],
       [123.2, 129.4, '露台 · 油纸伞', '坐下来，一口一口慢慢喝'],
       [134.0, 141.4, '日暮', '一天的功课，慢慢做完'],
       [146.8, 151.6, '柿柿如意', '柿饼架前合十，得一句好彩头'],
